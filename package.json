@@ -1,0 +1,20 @@
+{
+  "name": "thehopetarot-calc-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Serverless calculator API (numerology + Vedic ephemeris) for TheHopeTarot",
+  "scripts": {
+    "test": "node test/smoke.js && node test/ashtakoota.test.js && node test/locations.test.js && node test/horoscope.test.js && node test/calculator-regressions.test.js && node test/launch-readiness.test.js && node test/sun-sign-leads.test.js && node test/payment.test.js && node test/orders.test.js && node test/make.test.js && node test/report-pipeline.test.js && node test/report-qa.test.js && node test/llm-stream.test.js"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/lora": "^5.3.0",
+    "@fontsource/noto-serif-devanagari": "^5.3.0",
+    "@sparticuz/chromium": "^153.0.0",
+    "@vercel/functions": "^2.2.13",
+    "astronomia": "^4.1.1",
+    "pdf-lib": "^1.17.1",
+    "puppeteer-core": "^25.17.0"
+  }
+}

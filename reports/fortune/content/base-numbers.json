@@ -1,0 +1,110 @@
+{
+  "product": "fortune-report",
+  "version": "1.0",
+  "updated": "2026-08-27",
+  "note": "Base interpretation modules for numbers 1-9 in the new short format (blueprint 10.2). Each module has exactly six fields plus axis tags used by combination-rules.json. Prose is a seed, kept inside the word budget; the report may lightly rephrase for the customer's context but must not add unstated claims. Planet/trait sourced from numerology.js.",
+  "axesLegend": {
+    "drive": "self-directed vs cooperative",
+    "focus": "material/worldly vs reflective/spiritual",
+    "tempo": "steady/structured vs dynamic/changeable",
+    "orientation": "task/idea vs people/relationship",
+    "decision": "logical/evidence vs intuitive/feeling"
+  },
+  "numbers": {
+    "1": {
+      "planet": "Sun", "keyword": "Leadership",
+      "naturalStrength": "You initiate. You see a direction before others do and are happiest carving your own path with clear authority over it.",
+      "stressBehaviour": "Under pressure you become controlling or impatient, taking on everything yourself rather than trusting the team.",
+      "decisionStyle": "Fast and independent. You decide from conviction and dislike being second-guessed once you have committed.",
+      "relationshipNeed": "Respect and room to lead. You feel loved when a partner backs your direction rather than competing for it.",
+      "workContribution": "Vision, starting things, and carrying responsibility others avoid. You are the founder, not the follower.",
+      "growthPractice": "Ask one other person's view before finalising a decision this week, and let it change something small.",
+      "axes": { "drive": "self", "focus": "material", "tempo": "dynamic", "orientation": "task", "decision": "logical" }
+    },
+    "2": {
+      "planet": "Moon", "keyword": "Harmony",
+      "naturalStrength": "You read people and rooms accurately, and you bring calm, cooperation and diplomacy wherever you go.",
+      "stressBehaviour": "You over-accommodate, absorb others' moods, and delay your own needs until resentment builds quietly.",
+      "decisionStyle": "Consultative and intuitive. You weigh how a choice affects everyone before you move, and you can hesitate.",
+      "relationshipNeed": "Emotional safety and reassurance. You feel loved through closeness, gentleness and being genuinely heard.",
+      "workContribution": "Partnership, mediation and the quiet coordination that keeps groups working. You make others better.",
+      "growthPractice": "State one honest preference out loud before it becomes resentment, once this week.",
+      "axes": { "drive": "cooperative", "focus": "reflective", "tempo": "steady", "orientation": "people", "decision": "intuitive" }
+    },
+    "3": {
+      "planet": "Jupiter", "keyword": "Expression",
+      "naturalStrength": "Optimism, ideas, words and creativity flow through you and lift every room you enter.",
+      "stressBehaviour": "You scatter your energy across too many projects and avoid the dull follow-through that finishes them.",
+      "decisionStyle": "Enthusiastic and quick. You decide from possibility and excitement, sometimes before the details are checked.",
+      "relationshipNeed": "Playfulness, appreciation and an audience. You feel loved when your expression delights someone.",
+      "workContribution": "Creativity, communication, teaching and morale. You generate the ideas and the energy around them.",
+      "growthPractice": "Finish one unglamorous task to completion before starting anything new this week.",
+      "axes": { "drive": "self", "focus": "reflective", "tempo": "dynamic", "orientation": "people", "decision": "intuitive" }
+    },
+    "4": {
+      "planet": "Rahu", "keyword": "Structure",
+      "naturalStrength": "You build things that last through patience, discipline and honest, methodical work. You also think unconventionally.",
+      "stressBehaviour": "You become rigid, over-plan, and delay action until every detail is certain, which stalls momentum.",
+      "decisionStyle": "Systematic and evidence-led. You want the logic to hold and the method to be yours to design.",
+      "relationshipNeed": "Reliability and clear agreements. You feel loved through consistency and kept promises, not grand gestures.",
+      "workContribution": "Systems, reliability and the specialist depth that makes complex work dependable over time.",
+      "growthPractice": "Define the minimum evidence you actually need, then set a decision date and honour it.",
+      "axes": { "drive": "self", "focus": "material", "tempo": "steady", "orientation": "task", "decision": "logical" }
+    },
+    "5": {
+      "planet": "Mercury", "keyword": "Freedom",
+      "naturalStrength": "Curious, versatile and quick-thinking, you thrive on change, travel, variety and fast learning.",
+      "stressBehaviour": "You grow restless, over-commit, and make impulsive choices to escape routine or boredom.",
+      "decisionStyle": "Rapid and flexible. You decide quickly and change course just as fast when new information arrives.",
+      "relationshipNeed": "Space, stimulation and a partner who is also a companion in adventure, not a cage.",
+      "workContribution": "Adaptability, communication, sales and any role that rewards quick thinking and variety.",
+      "growthPractice": "Before saying yes to something new, ask whether it replaces a commitment or just adds to the pile.",
+      "axes": { "drive": "self", "focus": "material", "tempo": "dynamic", "orientation": "people", "decision": "logical" }
+    },
+    "6": {
+      "planet": "Venus", "keyword": "Care",
+      "naturalStrength": "Warm, responsible and loving, you create beauty and take genuine care of home, family and the people around you.",
+      "stressBehaviour": "You over-give, take on others' problems as your own, and neglect your own needs until you are depleted.",
+      "decisionStyle": "Values-led and relational. You decide by what is fair and caring, and can struggle to say no.",
+      "relationshipNeed": "Devotion, harmony and a shared home life. You feel loved through commitment and being needed.",
+      "workContribution": "Service, aesthetics, counselling and holding a team or family together with steady warmth.",
+      "growthPractice": "Care for yourself first once this week the way you would care for someone you love.",
+      "axes": { "drive": "cooperative", "focus": "material", "tempo": "steady", "orientation": "people", "decision": "intuitive" }
+    },
+    "7": {
+      "planet": "Ketu", "keyword": "Depth",
+      "naturalStrength": "Thoughtful, analytical and spiritual, you seek the meaning beneath the surface and trust your inner world.",
+      "stressBehaviour": "You withdraw, over-analyse, and keep researching past the point of usefulness rather than deciding.",
+      "decisionStyle": "Reflective and private. You need solitude and enough logic before you commit, and dislike being rushed.",
+      "relationshipNeed": "Understanding and independence. You feel loved when a partner respects your need for space and depth.",
+      "workContribution": "Research, analysis, specialist mastery and the insight that comes from going deeper than others will.",
+      "growthPractice": "Write your first instinct down, give research a deadline, then decide using three fixed criteria.",
+      "axes": { "drive": "self", "focus": "reflective", "tempo": "steady", "orientation": "task", "decision": "intuitive" }
+    },
+    "8": {
+      "planet": "Saturn", "keyword": "Mastery",
+      "naturalStrength": "Ambitious, resilient and shrewd, you understand power, money and the long view, and you endure what others quit.",
+      "stressBehaviour": "You become controlling about outcomes, overwork, and measure your worth only by results and status.",
+      "decisionStyle": "Strategic and outcome-driven. You decide by long-term payoff and are willing to wait for it.",
+      "relationshipNeed": "Loyalty and respect for your ambition. You feel loved through partnership toward shared, tangible goals.",
+      "workContribution": "Strategy, execution under pressure, finance and building durable results over years.",
+      "growthPractice": "Name one measure of a good week that has nothing to do with money or achievement, and track it.",
+      "axes": { "drive": "self", "focus": "material", "tempo": "steady", "orientation": "task", "decision": "logical" }
+    },
+    "9": {
+      "planet": "Mars", "keyword": "Courage",
+      "naturalStrength": "Compassionate, courageous and idealistic, you feel deeply and are driven to help and to fight for causes at scale.",
+      "stressBehaviour": "You burn hot, take on too much, and swing between intense drive and exhausted frustration.",
+      "decisionStyle": "Passionate and principled. You decide from conviction and a sense of justice, sometimes impulsively.",
+      "relationshipNeed": "Passion and shared purpose. You feel loved through intensity, loyalty and fighting on the same side.",
+      "workContribution": "Drive, leadership of a cause, and the energy to push hard work through to the finish.",
+      "growthPractice": "Channel one strong reaction this week into a single planned action instead of an immediate one.",
+      "axes": { "drive": "self", "focus": "reflective", "tempo": "dynamic", "orientation": "people", "decision": "intuitive" }
+    }
+  },
+  "masterNumbers": {
+    "11": { "base": 2, "note": "Heightened 2: intuition and inspiration amplified, with more nervous tension. Interpret as 2 plus a calling to guide or inspire, and a stronger need to manage sensitivity." },
+    "22": { "base": 4, "note": "Heightened 4: the master builder, capable of large practical achievements, with heavier pressure and higher stakes than a plain 4." },
+    "33": { "base": 6, "note": "Heightened 6: the teacher/healer, devoted service at scale, with a real risk of self-neglect. Rare; confirm the calculation before using it." }
+  }
+}

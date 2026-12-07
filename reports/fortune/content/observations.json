@@ -1,0 +1,38 @@
+{
+  "product": "fortune-report",
+  "version": "1.0",
+  "updated": "2026-08-27",
+  "note": "Observation library (blueprint 11). 'Detailed observations' is a named product feature: the report selects 8-12 whose triggers match the profile, then repeats the top 5 in the final summary. Each title names a SPECIFIC behaviour, never an abstract trait. Pattern strength is computed from how many independent signals fire (see combination-rules confidence).",
+  "triggerTypes": {
+    "axisPole": "fires when a core number has this {axis: pole}",
+    "numbers": "fires when any listed number is present as Mulank, Bhagyank or a name number",
+    "loshuRepeated": "fires when a listed digit repeats in the Lo Shu grid",
+    "loshuMissing": "fires when a listed digit is missing from the Lo Shu grid"
+  },
+  "observations": [
+    { "id": "ownership-over-praise", "title": "You need ownership more than constant praise", "trigger": { "axisPole": [{ "axis": "drive", "pole": "self" }], "numbers": [1, 8] },
+      "whatItMeans": "Recognition matters less to you than genuine control over your work.", "howItShows": "You lose motivation in roles where you cannot decide, even when they are well paid or well praised.", "questionToVerify": "Think of a job you disliked. Was the real problem a lack of ownership rather than a lack of appreciation?", "action": "Before accepting any role, ask exactly what you will own and who holds the final decision." },
+    { "id": "research-past-useful", "title": "You research beyond the point of usefulness", "trigger": { "axisPole": [{ "axis": "decision", "pole": "intuitive" }, { "axis": "decision", "pole": "logical" }], "numbers": [4, 7] },
+      "whatItMeans": "Your instinct often has the answer before your analysis catches up, so extra research becomes delay.", "howItShows": "You get an early instinct, keep researching, then return to the first option weeks later.", "questionToVerify": "How often does your final choice match your very first instinct?", "action": "Write the first instinct down, give research a deadline, decide on three fixed criteria." },
+    { "id": "calmer-than-you-feel", "title": "You appear calmer than you feel", "trigger": { "axisPole": [{ "axis": "focus", "pole": "reflective" }], "numbers": [2, 7] },
+      "whatItMeans": "Your inner state runs busier and more sensitive than your composed surface suggests.", "howItShows": "People assume you are fine while you are quietly overloaded.", "questionToVerify": "Do others underestimate how much you are carrying?", "action": "Name your state to one trusted person before it builds up." },
+    { "id": "earn-by-specialization", "title": "You earn best through specialization, not constant variety", "trigger": { "numbers": [4, 7, 8], "loshuRepeated": [4, 7] },
+      "whatItMeans": "Depth in one area pays you better than spreading across many.", "howItShows": "Your best income came from getting very good at a specific thing.", "questionToVerify": "Did your biggest earnings follow depth or breadth?", "action": "Pick one specialism to deepen this year and say no to one distraction." },
+    { "id": "withdraw-then-explain", "title": "You withdraw first and explain later", "trigger": { "axisPole": [{ "axis": "focus", "pole": "reflective" }], "numbers": [7, 8] },
+      "whatItMeans": "Under stress you pull away to process, which others can read as coldness.", "howItShows": "You go quiet in conflict, then explain your reasoning once you have thought it through.", "questionToVerify": "Do people close to you say you disappear when things get hard?", "action": "Tell them you are withdrawing to think, and name when you will return to the conversation." },
+    { "id": "give-until-empty", "title": "You give until you are empty, then resent it", "trigger": { "axisPole": [{ "axis": "orientation", "pole": "people" }], "numbers": [2, 6] },
+      "whatItMeans": "You tend others before yourself until depletion turns into quiet resentment.", "howItShows": "You over-function for people, then feel unappreciated.", "questionToVerify": "Do you resent the very people you keep helping?", "action": "Do one act of self-care first, before you give to anyone today." },
+    { "id": "start-more-than-finish", "title": "You start more than you finish", "trigger": { "axisPole": [{ "axis": "tempo", "pole": "dynamic" }], "numbers": [3, 5] },
+      "whatItMeans": "New beginnings excite you more than the follow-through that completes them.", "howItShows": "You have several half-done projects and fresh ideas competing for attention.", "questionToVerify": "How many things are 80% done right now?", "action": "Finish one before you begin the next; protect a weekly completion slot." },
+    { "id": "worth-equals-output", "title": "You measure your worth by output", "trigger": { "numbers": [1, 8], "axisPole": [{ "axis": "focus", "pole": "material" }] },
+      "whatItMeans": "You judge yourself mainly by what you achieved, which makes rest feel like failure.", "howItShows": "A slow week leaves you uneasy even when nothing is wrong.", "questionToVerify": "Can you feel okay on a day you produced nothing?", "action": "Track one non-achievement measure of a good week and count it as real." },
+    { "id": "freedom-over-security", "title": "You choose freedom even at the cost of security", "trigger": { "numbers": [5], "axisPole": [{ "axis": "tempo", "pole": "dynamic" }] },
+      "whatItMeans": "A sense of being trapped costs you more than instability does.", "howItShows": "You have left stable situations that felt confining.", "questionToVerify": "Have you traded security for freedom before, and would you again?", "action": "Build one stable base you never touch, so freedom does not become chaos." },
+    { "id": "lead-by-default", "title": "You end up leading even when you did not plan to", "trigger": { "numbers": [1, 9], "axisPole": [{ "axis": "drive", "pole": "self" }] },
+      "whatItMeans": "You step into the gap when no one else does, then carry it alone.", "howItShows": "You keep becoming the person others rely on to decide.", "questionToVerify": "Do you take charge, then feel unsupported carrying it?", "action": "Lead deliberately or hand it over deliberately, not by default." },
+    { "id": "intensity-cools-fast", "title": "You run hot, then flat", "trigger": { "numbers": [9], "axisPole": [{ "axis": "tempo", "pole": "dynamic" }] },
+      "whatItMeans": "You commit with full intensity and then crash when it drains you.", "howItShows": "Bursts of huge effort followed by exhausted withdrawal.", "questionToVerify": "Does your energy swing between all-in and empty?", "action": "Cap the burst; leave fuel in the tank on purpose." },
+    { "id": "missing-drives-development", "title": "A missing number points to your growth edge, not a flaw", "trigger": { "loshuMissing": [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+      "whatItMeans": "A digit absent from your grid is a quality worth consciously building, not a defect.", "howItShows": "The area tied to that number takes more deliberate effort for you.", "questionToVerify": "Which everyday skill has always needed conscious work from you?", "action": "Adopt one small daily habit that exercises the missing quality." }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "product": "fortune-report",
+  "version": "1.0",
+  "updated": "2026-08-27",
+  "note": "Timing content for the annual theme (page 21), quarters (22-25) and decision calendar (26). Personal Year/Month use the conventions in CALCULATION-CONVENTIONS.md (Gregorian boundary). Timing is guidance, not certainty; the report states this on every timing page. Action categories match report-schema.json.",
+  "personalYear": {
+    "1": { "theme": "Fresh starts", "category": "Start", "do": ["begin new ventures", "take initiative", "make bold moves"], "dont": ["wait passively", "cling to what is ending"] },
+    "2": { "theme": "Patience and partnership", "category": "Connect", "do": ["cooperate", "nurture relationships", "take small steady steps"], "dont": ["force outcomes", "rush"] },
+    "3": { "theme": "Expression and joy", "category": "Connect", "do": ["create", "communicate", "widen your circle"], "dont": ["scatter your energy", "neglect follow-through"] },
+    "4": { "theme": "Building foundations", "category": "Build", "do": ["systemize", "tend health and finances", "do the honest work"], "dont": ["expect fast results", "skip the details"] },
+    "5": { "theme": "Change and freedom", "category": "Start", "do": ["embrace new experiences", "stay flexible", "travel"], "dont": ["make impulsive irreversible choices"] },
+    "6": { "theme": "Home, love and responsibility", "category": "Connect", "do": ["commit", "heal bonds", "care for family"], "dont": ["over-give", "neglect yourself"] },
+    "7": { "theme": "Reflection and depth", "category": "Review", "do": ["study", "reconnect with yourself", "trust intuition"], "dont": ["force hustle", "isolate completely"] },
+    "8": { "theme": "Ambition and recognition", "category": "Build", "do": ["pursue career and finance goals", "act with integrity", "think big"], "dont": ["cut ethical corners", "tie worth only to results"] },
+    "9": { "theme": "Completion and release", "category": "Review", "do": ["finish what is pending", "let go", "give back"], "dont": ["start major new things", "hold on out of fear"] }
+  },
+  "monthCategory": {
+    "1": "Start", "2": "Connect", "3": "Connect", "4": "Build", "5": "Start",
+    "6": "Connect", "7": "Review", "8": "Build", "9": "Restore"
+  },
+  "windowLogic": {
+    "personalMonth": "red(personalYear + calendarMonthNumber)",
+    "best": "calendar months whose personalMonth is in FRIEND[mulank]; pick the top 3",
+    "caution": "calendar months whose personalMonth is in ENEMY[mulank]; pick up to 2",
+    "neutral": "all others",
+    "disclaimer": "Timing highlights favourable and slower windows; it never guarantees an outcome or forbids action on any date."
+  }
+}

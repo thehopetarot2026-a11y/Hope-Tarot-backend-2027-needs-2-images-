@@ -1,0 +1,25 @@
+'use strict';
+const assert = require('node:assert/strict');
+const make = require('../lib/make');
+const sent = [];
+global.fetch = async (url, o) => { sent.push({ url, headers: o.headers, body: JSON.parse(o.body) }); return { ok: true, status: 200 }; };
+(async () => {
+  delete process.env.MAKE_WEBHOOK_URL;
+  assert.equal((await make.emit('order.paid', {})).skipped, true);
+  assert.equal(sent.length, 0);
+  process.env.MAKE_WEBHOOK_URL = 'https://hook.eu2.make.com/test';
+  process.env.MAKE_WEBHOOK_KEY = 'k1';
+  const row = { id: 'abcdef12-0000-4000-8000-000000000000', status: 'paid', report_type: 'love', report_title: 'Love Report', name: 'Riya', email: 'r@example.com', phone: '+919800000000', extra: { paid_at: '2026-11-05T10:00:00.000Z', amount_paise: 69900, razorpay_payment_id: 'pay_1' } };
+  await make.emit('order.paid', make.orderData(row));
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].headers['x-make-apikey'], 'k1');
+  const d = sent[0].body.data;
+  assert.equal(sent[0].body.event, 'order.paid'); assert.equal(d.ref, 'ABCDEF12'); assert.equal(d.amount_inr, 699);
+  assert.equal(d.due_at, '2026-11-07T10:00:00.000Z');
+  assert.equal((await make.emit('lead.calculator', {})).skipped, true);
+  process.env.MAKE_EVENTS = 'lead.calculator';
+  await make.emit('lead.calculator', { id: 'x' }); assert.equal(sent.length, 2);
+  global.fetch = async () => { throw new Error('down'); };
+  assert.equal((await make.emit('lead.calculator', {})).ok, false);
+  console.log('make webhook tests passed: off until configured, api key header, order payload + due time, event filter, outage-safe');
+})().catch(e => { console.error(e); process.exitCode = 1; });

@@ -1,0 +1,121 @@
+{
+  "product": "fortune-report",
+  "version": "1.0",
+  "updated": "2026-08-27",
+  "purpose": "Turn two isolated numbers into ONE synthesized reading (blueprint 4.2, 4.7, 10.2). Drives page 11 (core-number synthesis) and the 'central tension' card. Same engine is reused for any pair (Mulank x Bhagyank, birth x name, person x partner).",
+
+  "algorithm": [
+    "1. Numeric harmony: classify the pair with FRIEND/NEUTRAL/ENEMY from numerology.js -> harmony = friendly | neutral | tense.",
+    "2. Axis comparison: for each of the 5 axes in base-numbers.json, compare the two numbers' poles. Same pole => reinforcement on that axis. Opposite pole => tension on that axis.",
+    "3. Reinforcements: emit one reinforcement statement per shared axis (these are the 'agreements').",
+    "4. Tensions: emit one tension statement per opposed axis (these are the 'conflicts'). Each tension MUST carry a resolution + a 'when each side appears' note. Unexplained contradiction is the defect, not the contradiction itself.",
+    "5. Central tension: pick the single sharpest tension by axisPriority; render it as the dedicated 'Your central tension' card.",
+    "6. Confidence: strong if >=3 axes agree in direction OR numeric harmony reinforces the dominant theme; moderate if 2; exploratory if the read rests on a single axis. Never print a numeric probability.",
+    "7. Context filter: reorder the emitted statements so the ones touching the customer's stated priorities (career/money/relationship/...) surface first."
+  ],
+
+  "harmonyOverlay": {
+    "friendly": "The two numbers are classically friendly, so their energies tend to cooperate; where they differ it reads as range, not war.",
+    "neutral": "The two numbers are classically neutral, so neither dominates; the axis comparison below decides where they help and where they pull apart.",
+    "tense": "The two numbers are classically at odds, so the tensions below deserve real attention; the resolutions are the useful part of this reading."
+  },
+
+  "axisPriority": ["drive", "decision", "focus", "orientation", "tempo"],
+
+  "axes": {
+    "drive": {
+      "poles": { "self": "self-directed", "cooperative": "cooperative" },
+      "reinforce": {
+        "self": "Both numbers want to run their own show, so independence and ownership are a genuine core strength, not just a preference.",
+        "cooperative": "Both numbers work through others, so partnership and shared effort are where you consistently do your best work."
+      },
+      "tension": {
+        "conflict": "One side of you wants to lead and own the outcome; the other wants to collaborate and share it.",
+        "whenSelf": "The self-directed side takes over when the goal is clear and you trust your own judgement.",
+        "whenCooperative": "The cooperative side takes over when the people involved matter more to you than the outcome.",
+        "resolution": "Decide up front which mode a given project needs. Lead the ones you can own; genuinely share the ones that depend on others, and say which it is out loud."
+      }
+    },
+    "decision": {
+      "poles": { "logical": "logical/evidence-led", "intuitive": "intuitive/feeling-led" },
+      "reinforce": {
+        "logical": "Both numbers decide from evidence, so your judgement is trusted and consistent, though it can be slow to commit.",
+        "intuitive": "Both numbers decide from instinct, so you read situations fast, though you can skip the proof others need."
+      },
+      "tension": {
+        "conflict": "You prefer logical certainty, but your intuitive side often notices the answer first.",
+        "whenLogical": "Logic leads when the stakes are high or the decision is public and must be defended.",
+        "whenIntuitive": "Instinct leads when you are relaxed, experienced, or under time pressure.",
+        "resolution": "Write the first instinct down, give the research a deadline, then decide using three fixed criteria. This uses both without letting either stall you."
+      }
+    },
+    "focus": {
+      "poles": { "material": "material/worldly", "reflective": "reflective/inward" },
+      "reinforce": {
+        "material": "Both numbers aim at tangible results, so ambition and follow-through come naturally and the world can see your output.",
+        "reflective": "Both numbers aim at meaning, so depth and authenticity come naturally, though visible results can lag your inner progress."
+      },
+      "tension": {
+        "conflict": "One side wants measurable achievement and status; the other wants meaning, depth and independence.",
+        "whenMaterial": "The achieving side leads when a concrete goal, deadline or reward is in front of you.",
+        "whenReflective": "The reflective side leads when work feels repetitive or hollow, and you lose interest despite the reward.",
+        "resolution": "Choose roles and projects with visible ownership AND room for depth. Accept status only where the work still means something, or you will win the prize and then walk away from it."
+      }
+    },
+    "orientation": {
+      "poles": { "task": "task/idea-focused", "people": "people/relationship-focused" },
+      "reinforce": {
+        "task": "Both numbers focus on the work itself, so you deliver quality output, though relationships can be under-tended.",
+        "people": "Both numbers focus on people, so you build strong bonds, though the task can drift while you tend them."
+      },
+      "tension": {
+        "conflict": "One side is absorbed by the task; the other is tuned to the people around it.",
+        "whenTask": "The task side dominates under deadline or when the problem is interesting.",
+        "whenPeople": "The people side dominates when someone close is affected or upset.",
+        "resolution": "Protect focus blocks for the task and named check-ins for the people, so neither is starved by the other."
+      }
+    },
+    "tempo": {
+      "poles": { "steady": "steady/structured", "dynamic": "dynamic/changeable" },
+      "reinforce": {
+        "steady": "Both numbers prefer structure, so you are reliable and consistent, though change can feel harder than it needs to.",
+        "dynamic": "Both numbers prefer movement, so you adapt fast, though finishing and maintaining can be the weak point."
+      },
+      "tension": {
+        "conflict": "One side wants a stable, planned rhythm; the other wants variety and quick change.",
+        "whenSteady": "The steady side leads when something important must be dependable.",
+        "whenDynamic": "The dynamic side leads when you are bored, or when the situation genuinely shifts.",
+        "resolution": "Build a stable core routine and deliberately schedule variety inside it, so novelty does not blow up the structure you rely on."
+      }
+    }
+  },
+
+  "contradictionPolicy": {
+    "rule": "Every emitted tension must ship with a resolution and a 'when each side appears' note. A report may never present two opposite tendencies without saying which dominates when and how to balance them.",
+    "centralTensionCard": "Always render exactly one 'Your central tension' card from the highest-priority opposed axis, even when harmony is friendly.",
+    "noneOpposed": "If no axis is opposed, state that the numbers are unusually aligned, name the single shared theme, and flag its over-use risk (e.g. all-self drive can mean under-delegating)."
+  },
+
+  "confidence": {
+    "strong": "three or more axes agree in the same direction, OR numeric harmony reinforces the dominant theme",
+    "moderate": "two axes agree, or one major theme is partially modified",
+    "exploratory": "the read rests on a single axis or a single signal; present it as a reflection prompt"
+  },
+
+  "workedExample": {
+    "inputs": { "mulank": 4, "bhagyank": 7 },
+    "numericHarmony": "neutral (FRIEND[4]=[4,5,6,8] excludes 7; NEUTRAL[4]=[3,7] includes 7)",
+    "harmonyNote": "neutral: neither dominates; axes decide.",
+    "reinforcements": [
+      { "axis": "drive", "pole": "self", "text": "Both 4 and 7 want to run their own show, so independence and ownership are a genuine core strength." },
+      { "axis": "orientation", "pole": "task", "text": "Both focus on the work itself, so you deliver quality output, though relationships can be under-tended." }
+    ],
+    "tensions": [
+      { "axis": "decision", "text": "Your 4 wants logical certainty, but your 7 often notices the answer first.", "resolution": "Write the first instinct down, give research a deadline, decide on three fixed criteria." },
+      { "axis": "focus", "text": "Your 4 wants measurable structure and results; your 7 wants meaning, depth and independence.", "resolution": "Choose roles with visible ownership AND specialist depth; you may accept a high-status role and then lose interest if the work feels repetitive." }
+    ],
+    "centralTension": "focus",
+    "confidence": "strong (drive + orientation agree, focus tension is well-supported by two contributing numbers)",
+    "matchesBlueprint": "Reproduces the blueprint's own 4-7 example in sections 4.2, 6.2 and 7.1 from data, not hand-written prose."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "public",
+  "functions": {
+    "api/calc.js": {
+      "maxDuration": 10,
+      "includeFiles": "node_modules/astronomia/**"
+    },
+    "api/panchang.js": {
+      "maxDuration": 10,
+      "includeFiles": "node_modules/astronomia/**"
+    },
+    "api/horoscope.js": {
+      "maxDuration": 10
+    },
+    "api/horoscope-generate.js": {
+      "maxDuration": 300
+    },
+    "api/lead.js": {
+      "maxDuration": 10
+    },
+    "api/report-order.js": {
+      "maxDuration": 10
+    },
+    "api/shopify-webhook.js": {
+      "maxDuration": 10
+    },
+    "api/sun-sign.js": {
+      "maxDuration": 10,
+      "includeFiles": "node_modules/astronomia/**"
+    },
+    "api/payment.js": {
+      "maxDuration": 10
+    },
+    "api/razorpay-webhook.js": {
+      "maxDuration": 10
+    },
+    "api/orders.js": {
+      "maxDuration": 10
+    },
+    "api/report-worker.js": {
+      "maxDuration": 300,
+      "includeFiles": "{node_modules/astronomia/**,node_modules/@sparticuz/chromium/**,reports/**}",
+      "memory": 2048
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/horoscope-generate?period=daily",
+      "schedule": "0 19 * * *"
+    },
+    {
+      "path": "/api/horoscope-generate?period=daily&run=2",
+      "schedule": "0 20 * * *"
+    },
+    {
+      "path": "/api/horoscope-generate?period=daily&run=3",
+      "schedule": "0 21 * * *"
+    },
+    {
+      "path": "/api/horoscope-generate?period=weekly",
+      "schedule": "0 22 * * 0"
+    },
+    {
+      "path": "/api/horoscope-generate?period=weekly&run=2",
+      "schedule": "0 23 * * 0"
+    },
+    {
+      "path": "/api/horoscope-generate?period=monthly",
+      "schedule": "0 1 1 * *"
+    },
+    {
+      "path": "/api/horoscope-generate?period=monthly&run=2",
+      "schedule": "0 3 1 * *"
+    },
+    {
+      "path": "/api/horoscope-generate?period=half-yearly",
+      "schedule": "0 19 1 1,7 *"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Order Desk — The Hope Tarot</title>
+<style>
+  :root { --bg:#fbf6f3; --card:#fff; --ink:#2a1712; --muted:#7a625b; --line:#ecdcd5; --brand:#86220f; --ok:#2f7d62; --warn:#b4560a; --bad:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  header { position:sticky; top:0; z-index:5; background:var(--brand); color:#fff; padding:12px 16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0 auto 0 0; }
+  header select, header button { font:inherit; padding:6px 10px; border-radius:8px; border:0; }
+  main { max-width:1100px; margin:0 auto; padding:16px; }
+  .login { max-width:380px; margin:12vh auto; background:var(--card); padding:24px; border-radius:14px; border:1px solid var(--line); }
+  .login input { width:100%; padding:10px; font:inherit; border:1px solid var(--line); border-radius:8px; margin:10px 0; }
+  .btn { background:var(--brand); color:#fff; border:0; padding:8px 14px; border-radius:8px; font:inherit; cursor:pointer; }
+  .btn.ghost { background:#fff; color:var(--brand); border:1px solid var(--brand); }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .stats { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px 12px; }
+  .stat b { font-size:20px; display:block; }
+  .order { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px; }
+  .order.overdue { border-color:var(--bad); box-shadow:0 0 0 2px rgba(179,38,30,.15); }
+  .top { display:flex; gap:8px; flex-wrap:wrap; align-items:baseline; }
+  .top h2 { font-size:16px; margin:0; }
+  .pill { font-size:12px; padding:2px 8px; border-radius:99px; background:#f3e7e2; }
+  .auto { margin:.4rem 0; font-size:.9rem; padding:.35rem .6rem; border-radius:6px; background:#eef2f8; }
+  .auto-needs_attention, .auto-failed { background:#fbe0dd; } .auto-done { background:#d8efe5; }
+  .pill.paid { background:#fde7c8; } .pill.generating, .pill.in_review { background:#dfe9fb; } .pill.delivered { background:#d8efe5; } .pill.regenerate { background:#fbe0dd; } .pill.cancelled { background:#e6e6e6; }
+  .age { margin-left:auto; color:var(--muted); font-size:13px; }
+  .age.late { color:var(--bad); font-weight:700; }
+  dl { display:grid; grid-template-columns:max-content 1fr; gap:3px 12px; margin:10px 0; font-size:14px; }
+  dt { color:var(--muted); } dd { margin:0; word-break:break-word; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .actions input { flex:1 1 200px; padding:7px 9px; border:1px solid var(--line); border-radius:8px; font:inherit; }
+  details { margin-top:8px; font-size:13px; color:var(--muted); }
+  pre { white-space:pre-wrap; word-break:break-word; background:#faf3f0; padding:8px; border-radius:8px; }
+  .empty { text-align:center; color:var(--muted); padding:40px 0; }
+  .err { color:var(--bad); margin:8px 0; }
+  @media (max-width:600px) { dl { grid-template-columns:1fr; } dt { margin-top:4px; } }
+</style>
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <h1 style="font-size:20px;margin:0 0 4px">Order Desk</h1>
+  <p style="color:var(--muted);margin:0">Enter the admin key to see paid report orders.</p>
+  <form id="loginForm"><input id="key" type="password" autocomplete="current-password" placeholder="Admin key" required><button class="btn" type="submit">Open</button></form>
+  <p id="loginErr" class="err" hidden></p>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <h1>Order Desk</h1>
+    <select id="filter" aria-label="Show">
+      <option value="">Open orders</option>
+      <option value="paid">New (paid)</option>
+      <option value="in_review">In review</option>
+      <option value="delivered">Delivered</option>
+      <option value="cancelled">Cancelled</option>
+      <option value="all">All</option>
+    </select>
+    <button id="refresh" type="button">Refresh</button>
+    <button id="logout" type="button">Lock</button>
+  </header>
+  <main>
+    <div class="stats" id="stats"></div>
+    <p id="appErr" class="err" hidden></p>
+    <div id="list"></div>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var KEY_STORE = 'hth-desk-key', DUE_HOURS = 48, WARN_HOURS = 36;
+  var LABEL = { paid: 'New — paid', generating: 'Generating', in_review: 'In review', regenerate: 'Redo', delivered: 'Delivered', cancelled: 'Cancelled' };
+  var NEXT = { paid: ['generating', 'in_review'], generating: ['in_review'], in_review: ['delivered', 'regenerate'], regenerate: ['generating', 'in_review'], delivered: ['regenerate'], cancelled: ['paid'] };
+  var key = '';
+  try { key = sessionStorage.getItem(KEY_STORE) || ''; } catch (e) {}
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function paidAt(o) { var e = o.extra || {}; return new Date(e.paid_at || o.created_at); }
+  function hoursSince(d) { return (Date.now() - d.getTime()) / 36e5; }
+  function fmt(d) { return d.toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+
+  async function api(method, query, body) {
+    var r = await fetch('/api/orders' + (query || ''), { method: method, headers: Object.assign({ 'x-admin-key': key }, body ? { 'Content-Type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined });
+    var j = {}; try { j = await r.json(); } catch (e) {}
+    if (r.status === 401) { lock('Wrong admin key.'); throw new Error('auth'); }
+    if (!r.ok || !j.ok) throw new Error(j.error || 'Request failed (' + r.status + ')');
+    return j;
+  }
+
+  function lock(msg) {
+    key = ''; try { sessionStorage.removeItem(KEY_STORE); } catch (e) {}
+    $('app').hidden = true; $('login').hidden = false;
+    $('loginErr').hidden = !msg; $('loginErr').textContent = msg || '';
+  }
+
+  function details(o) {
+    var x = o.inputs || {}, rows = [
+      ['Report', (o.report_title || o.report_type) + (o.buy_mode === 'gift' ? ' (gift)' : '')],
+      ['Name', o.name], ['Gender', o.gender], ['Date of birth', o.dob],
+      ['Time of birth', o.tob || 'Not known'], ['Place of birth', o.place],
+      ['Language', o.language], ['Email', o.email], ['WhatsApp', o.phone],
+      ['Questions', o.focus_questions], ['Lives in', o.current_residence]
+    ];
+    Object.keys(x).forEach(function (k) {
+      if (/^(partner|a_|b_|baby|current_name|desired|spelling|business)/.test(k) && x[k]) rows.push([k.replace(/_/g, ' '), x[k]]);
+    });
+    return rows.filter(function (r) { return r[1]; }).map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('');
+  }
+
+  function card(o) {
+    var e = o.extra || {}, paid = paidAt(o), h = hoursSince(paid);
+    var open = ['paid', 'generating', 'in_review', 'regenerate'].indexOf(o.status) !== -1;
+    var late = open && h >= WARN_HOURS;
+    var age = o.status === 'delivered' && o.delivered_at ? 'Delivered ' + fmt(new Date(o.delivered_at))
+      : 'Paid ' + fmt(paid) + ' · ' + Math.floor(h) + 'h ago' + (open ? ' · due in ' + Math.max(0, Math.ceil(DUE_HOURS - h)) + 'h' : '');
+    var buttons = (NEXT[o.status] || []).map(function (s) { return '<button class="btn' + (s === 'regenerate' ? ' ghost' : '') + '" data-move="' + s + '">' + esc(LABEL[s]) + '</button>'; }).join('');
+    if (open) buttons += '<button class="btn ghost" data-move="cancelled">Cancel</button>';
+    var a = o.automation || null;
+    var AUTO = { queued: 'Waiting to start', running: 'Working', retrying: 'Retrying', done: 'Finished', needs_attention: 'Needs attention', failed: 'Failed', stopped: 'Stopped' };
+    var autoLine = a ? '<p class="auto auto-' + esc(a.status) + '"><b>Automation:</b> ' + esc(AUTO[a.status] || a.status) + (a.step ? ' · step ' + esc(a.step) : '') + (a.message ? ' — ' + esc(a.message) : '') + (a.updated_at ? ' <small>(' + esc(fmt(new Date(a.updated_at))) + ')</small>' : '') + '</p>' : '';
+    var canAuto = ['paid', 'generating', 'regenerate'].indexOf(o.status) !== -1 && !(a && ['queued', 'running', 'retrying'].indexOf(a.status) !== -1);
+    if (canAuto) buttons += '<button class="btn ghost" data-auto>Run automation</button>';
+    if (a && a.job_id) buttons += '<a class="btn ghost" target="_blank" rel="noopener" href="/draft.html?id=' + encodeURIComponent(o.id) + '">View draft</a>';
+    var log = (e.desk_log || []).map(function (l) { return fmt(new Date(l.at)) + ': ' + l.from + ' → ' + l.to + (l.note ? ' — ' + l.note : ''); }).join('\n');
+    return '<article class="order' + (late ? ' overdue' : '') + '" data-id="' + esc(o.id) + '">' +
+      '<div class="top"><h2>' + esc(o.name || 'No name') + '</h2><span class="pill ' + esc(o.status) + '">' + esc(LABEL[o.status] || o.status) + '</span>' +
+      '<span class="pill">Ref ' + esc(o.id.slice(0, 8).toUpperCase()) + '</span><span class="age' + (late ? ' late' : '') + '">' + esc(age) + '</span></div>' +
+      '<dl>' + details(o) + '<dt>Payment</dt><dd>' + esc(e.razorpay_payment_id || (o.shopify_order_id ? 'Shopify order ' + (e.shopify_order_name || o.shopify_order_id) : '—')) + (e.amount_paise ? ' · ₹' + (e.amount_paise / 100) : '') + '</dd></dl>' +
+      autoLine + '<div class="actions"><input type="text" placeholder="Note (optional)" maxlength="500">' + buttons +
+      '<button class="btn ghost" data-copy>Copy details</button></div>' +
+      (log ? '<details><summary>History</summary><pre>' + esc(log) + '</pre></details>' : '') +
+      '<details><summary>Raw form data</summary><pre>' + esc(JSON.stringify(o.inputs || {}, null, 2)) + '</pre></details>' +
+      '</article>';
+  }
+
+  var current = [];
+  async function load() {
+    $('appErr').hidden = true;
+    $('list').innerHTML = '<p class="empty">Loading…</p>';
+    try {
+      var f = $('filter').value;
+      var j = await api('GET', f ? '?status=' + encodeURIComponent(f) : '');
+      current = j.orders;
+      var open = current.filter(function (o) { return ['paid', 'generating', 'in_review', 'regenerate'].indexOf(o.status) !== -1; });
+      var late = open.filter(function (o) { return hoursSince(paidAt(o)) >= WARN_HOURS; });
+      $('stats').innerHTML = '<div class="stat"><b>' + current.length + '</b>shown</div><div class="stat"><b>' + open.length + '</b>to deliver</div><div class="stat" style="' + (late.length ? 'border-color:var(--bad);color:var(--bad)' : '') + '"><b>' + late.length + '</b>over ' + WARN_HOURS + 'h</div>';
+      current.sort(function (a, b) { return paidAt(a) - paidAt(b); });
+      $('list').innerHTML = current.length ? current.map(card).join('') : '<p class="empty">No orders here.</p>';
+    } catch (e) {
+      if (e.message !== 'auth') { $('list').innerHTML = ''; $('appErr').hidden = false; $('appErr').textContent = e.message; }
+    }
+  }
+
+  $('list').addEventListener('click', async function (ev) {
+    var art = ev.target.closest('.order'); if (!art) return;
+    var o = current.find(function (x) { return x.id === art.getAttribute('data-id'); });
+    if (ev.target.hasAttribute('data-copy')) {
+      var text = art.querySelector('dl').innerText;
+      try { await navigator.clipboard.writeText(text); ev.target.textContent = 'Copied'; } catch (e) { ev.target.textContent = 'Copy failed'; }
+      return;
+    }
+    if (ev.target.hasAttribute('data-auto') && o) {
+      ev.target.disabled = true;
+      try { await api('POST', '', { id: o.id, action: 'automate' }); setTimeout(load, 4000); }
+      catch (e) { if (e.message !== 'auth') { alert(e.message); ev.target.disabled = false; } }
+      return;
+    }
+    var to = ev.target.getAttribute('data-move'); if (!to || !o) return;
+    if ((to === 'cancelled' || to === 'delivered') && !confirm('Mark ' + (o.name || 'this order') + ' as ' + LABEL[to] + '?')) return;
+    ev.target.disabled = true;
+    try { await api('POST', '', { id: o.id, status: to, note: art.querySelector('input').value }); await load(); }
+    catch (e) { if (e.message !== 'auth') { alert(e.message); ev.target.disabled = false; } }
+  });
+
+  $('loginForm').addEventListener('submit', function (ev) {
+    ev.preventDefault(); key = $('key').value.trim(); $('key').value = '';
+    try { sessionStorage.setItem(KEY_STORE, key); } catch (e) {}
+    $('login').hidden = true; $('app').hidden = false; load();
+  });
+  $('filter').addEventListener('change', load);
+  $('refresh').addEventListener('click', load);
+  $('logout').addEventListener('click', function () { lock(''); });
+
+  if (key) { $('app').hidden = false; load(); } else { lock(''); }
+})();
+</script>
+</body>
+</html>

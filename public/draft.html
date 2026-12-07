@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Report Draft — The Hope Tarot</title>
+<style>
+  :root { --paper:#FBF5E9; --plum:#30234F; --wine:#7A283D; --gold:#B38A45; --ink:#29242D; --line:#e6dccb; --bad:#b3261e; --ok:#2f7d62; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#efe9df; color:var(--ink); font:16px/1.6 Georgia, "Times New Roman", serif; }
+  .bar { position:sticky; top:0; z-index:5; background:var(--plum); color:#fff; padding:10px 16px; font:14px system-ui, sans-serif; display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  .bar b { margin-right:auto; }
+  .wrap { max-width:820px; margin:0 auto; padding:16px; }
+  .page { background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:28px 32px; margin:16px 0; }
+  h1, h2 { color:var(--plum); font-weight:normal; letter-spacing:.02em; }
+  h1 { font-size:26px; margin:0 0 4px; } h2 { font-size:22px; margin:0 0 2px; }
+  .orig { color:var(--wine); font-size:12px; letter-spacing:.12em; text-transform:uppercase; margin:0 0 14px; }
+  h3 { color:var(--wine); font-size:17px; margin:18px 0 6px; }
+  .box { border:1px solid var(--gold); border-radius:6px; padding:12px 14px; margin:12px 0; background:#fff9ee; }
+  .box .lbl { font:600 12px system-ui, sans-serif; color:var(--wine); text-transform:uppercase; letter-spacing:.08em; margin-bottom:4px; }
+  .scene { font-style:italic; } .note { font:12px system-ui, sans-serif; color:#776; }
+  .sig { font-size:20px; color:var(--plum); } .kw { color:var(--wine); letter-spacing:.06em; }
+  table { width:100%; border-collapse:collapse; margin:10px 0; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:6px 8px; vertical-align:top; text-align:left; } th { background:#f3ead9; color:var(--plum); }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media (max-width:640px) { .cols { grid-template-columns:1fr; } .page { padding:18px; } }
+  ul { margin:6px 0 6px 20px; padding:0; }
+  .check li { list-style:none; margin-left:-20px; } .check li:before { content:"☐ "; color:var(--wine); }
+  .months { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:8px; }
+  .month { border:1px solid var(--line); border-radius:6px; padding:8px; font-size:13px; background:#fff; } .month.key { border-color:var(--wine); background:#fbeef0; }
+  .month b { display:block; color:var(--plum); }
+  .qa { font:14px/1.5 system-ui, sans-serif; } .qa .p { color:var(--bad); } .qa .w { color:#8a5a00; } .qa .pass { color:var(--ok); font-weight:700; }
+  details { margin:8px 0; } pre { white-space:pre-wrap; font-size:12px; }
+  .err { color:var(--bad); font:15px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<div class="bar"><b id="head">Report draft</b><span id="state"></span><button id="openPdf" hidden>Open PDF</button><button id="print">Print</button></div>
+<div class="wrap" id="out"><p>Loading…</p></div>
+<script>
+(function () {
+  var KEY_STORE = 'hth-desk-key';
+  var key = ''; try { key = sessionStorage.getItem(KEY_STORE) || ''; } catch (e) {}
+  var id = new URLSearchParams(location.search).get('id') || '';
+  var $ = function (i) { return document.getElementById(i); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function list(items, cls) { return '<ul' + (cls ? ' class="' + cls + '"' : '') + '>' + (items || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+  function block(b) {
+    switch (b.type) {
+      case 'h3': return '<h3>' + esc(b.text) + '</h3>';
+      case 'p': return '<p>' + esc(b.text) + '</p>';
+      case 'takeaway': return '<p><b>' + esc(b.text) + '</b></p>';
+      case 'did_you_know': return '<div class="box"><div class="lbl">' + esc(b.title || 'Did you know?') + '</div>' + esc(b.text) + '</div>';
+      case 'scene': return '<div class="box"><div class="lbl">A possible scene</div><p class="scene">' + esc(b.text) + '</p><div class="note">Illustration only — not a prediction about any real person.</div></div>';
+      case 'why': return '<div class="box"><div class="lbl">Why the chart says this</div>' + esc(b.text) + '</div>';
+      case 'checklist': return '<div class="box"><div class="lbl">' + esc(b.title || 'Does this sound like you?') + '</div>' + list(b.items, 'check') + '</div>';
+      case 'strengths': return '<div class="box"><div class="lbl">' + esc(b.title || 'What partners may love about you') + '</div><ul>' + (b.items || []).map(function (x) { return '<li><b>' + esc(x.strength) + '</b> — ' + esc(x.picture) + '</li>'; }).join('') + '</ul></div>';
+      case 'compare': return '<div class="box"><div class="lbl">' + esc(b.title || '') + '</div><div class="cols"><div><b>' + esc(b.left && b.left.heading) + '</b>' + list(b.left && b.left.items) + '</div><div><b>' + esc(b.right && b.right.heading) + '</b>' + list(b.right && b.right.items) + '</div></div>' + (b.takeaway ? '<p><i>' + esc(b.takeaway) + '</i></p>' : '') + '</div>';
+      case 'table': return '<div class="lbl">' + esc(b.title || '') + '</div><table><tr>' + (b.columns || []).map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr>' + (b.rows || []).map(function (r) { return '<tr>' + (r || []).map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>' + (b.takeaway ? '<p><i>' + esc(b.takeaway) + '</i></p>' : '');
+      case 'flags': return '<div class="cols"><div class="box"><div class="lbl">Green flags</div>' + list(b.green) + '</div><div class="box"><div class="lbl">Yellow flags</div>' + list(b.yellow) + '</div></div>';
+      case 'steps': return '<div class="box"><div class="lbl">' + esc(b.title || '') + '</div><ol>' + (b.steps || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>';
+      case 'chart': return '<div class="box"><div class="lbl">' + esc(b.chart || 'D1') + ' chart (drawn in the PDF) · highlight houses ' + esc((b.highlight_houses || []).join(', ')) + '</div>' + esc(b.caption) + '</div>';
+      case 'numbers': return '<div class="box"><div class="lbl">Your numbers</div><ul>' + (b.items || []).map(function (x) { return '<li><b>' + esc(x.label) + ' ' + esc(x.value) + '</b> — ' + esc(x.meaning) + '</li>'; }).join('') + '</ul>' + (b.takeaway ? '<p><i>' + esc(b.takeaway) + '</i></p>' : '') + '</div>';
+      case 'timeline': return months(b.months) + (b.takeaway ? '<p><i>' + esc(b.takeaway) + '</i></p>' : '');
+      default: return '<pre>' + esc(JSON.stringify(b, null, 2)) + '</pre>';
+    }
+  }
+  function months(ms) { return '<div class="months">' + (ms || []).map(function (m) { return '<div class="month ' + (m.kind === 'key' ? 'key' : '') + '"><b>' + esc(m.month) + (m.kind === 'key' ? ' · key window' : '') + '</b>' + esc(m.theme) + '</div>'; }).join('') + '</div>'; }
+  function summaries(s) {
+    if (!s) return '';
+    var h = '';
+    var a = s.summary1;
+    if (a) h += '<section class="page"><h1>' + esc(a.title || 'You in Love') + '</h1>' +
+      (a.signature ? '<div class="box"><div class="lbl">Your love signature</div><div class="sig">' + esc(a.signature.line) + '</div><div class="kw">' + esc((a.signature.keywords || []).join(' · ')) + '</div></div>' : '') +
+      (a.standout ? '<div class="box"><div class="lbl">Your chart\'s standout features</div><ul>' + a.standout.map(function (x) { return '<li><b>' + esc(x.fact) + '</b> — ' + esc(x.meaning) + '</li>'; }).join('') + '</ul></div>' : '') +
+      (a.identity ? '<table>' + a.identity.map(function (x) { return '<tr><th>' + esc(x.label) + '</th><td>' + esc(x.meaning) + '</td></tr>'; }).join('') + '</table>' : '') +
+      (a.blocks || []).map(block).join('') + (a.check ? block({ type: 'checklist', items: a.check }) : '') +
+      '<p><b>' + esc(a.takeaway) + '</b></p><p class="note">' + esc(a.pointer) + '</p></section>';
+    var b = s.summary2;
+    if (b) h += '<section class="page"><h1>' + esc(b.title || 'Your Partner and Relationships') + '</h1>' + (b.blocks || []).map(block).join('') +
+      (b.suits ? '<table><tr><th>What may suit you</th><th>How to recognise it</th></tr>' + b.suits.map(function (r) { return '<tr><td>' + esc(r.suits) + '</td><td>' + esc(r.recognise) + '</td></tr>'; }).join('') + '</table>' : '') +
+      (b.pattern ? '<p>' + esc(b.pattern) + '</p>' : '') + '<p><b>' + esc(b.takeaway) + '</b></p><p class="note">' + esc(b.pointer) + '</p></section>';
+    var c = s.summary3;
+    if (c) h += '<section class="page"><h1>' + esc(c.title || 'What the Year May Bring') + '</h1>' +
+      (c.predictions || []).map(function (p) { return '<p><b>' + esc(p.when) + '</b> — ' + esc(p.text) + '</p>'; }).join('') +
+      '<div class="lbl">Your year in one view</div>' + months(c.year) + '<p>' + esc(c.uncertain) + '</p><p>' + esc(c.practices_line) + '</p><p><b>' + esc(c.takeaway) + '</b></p><p class="note">' + esc(c.pointer) + '</p></section>';
+    return h;
+  }
+  function chapters(parts) {
+    return ['chapters_a', 'chapters_b', 'chapters_c'].map(function (k) {
+      return ((parts[k] || {}).chapters || []).map(function (c) {
+        return '<section class="page"><h2>' + esc(c.question) + '</h2><p class="orig">Chapter ' + esc(c.number) + ' · ' + esc(c.title) + '</p>' + (c.blocks || []).map(block).join('') + '</section>';
+      }).join('');
+    }).join('');
+  }
+  function qaBox(qa, log) {
+    if (!qa) return '';
+    return '<section class="page qa"><h2>Automatic checks</h2>' + (qa.pass ? '<p class="pass">All checks passed.</p>' : '<p class="p"><b>' + qa.problems.length + ' check(s) failing — read these parts closely.</b></p>') +
+      '<ul>' + qa.problems.map(function (p) { return '<li class="p">' + esc(p.check) + ' — ' + esc(p.detail) + '</li>'; }).join('') + qa.warnings.map(function (p) { return '<li class="w">' + esc(p.check) + ' — ' + esc(p.detail) + '</li>'; }).join('') + '</ul>' +
+      '<details><summary>Writing measurements (whole report)</summary><ul>' + ((qa.metrics && qa.metrics.overall) || []).map(function (m) { return '<li>' + (m.pass ? 'PASS' : '<b class="p">FAIL</b>') + ' ' + esc(m.name) + ': ' + esc(m.value) + '</li>'; }).join('') + '</ul><p>Words: chapters ' + esc(qa.metrics && qa.metrics.words.chapters) + ', summaries ' + esc(qa.metrics && qa.metrics.words.summaries) + '</p></details>' +
+      '<p class="note">Rounds: ' + esc((log || []).length) + '</p></section>';
+  }
+  function factsBox(f) {
+    if (!f) return '';
+    var rows = Object.keys(f.planets || {}).map(function (p) { var x = f.planets[p]; return '<tr><td>' + esc(p) + '</td><td>' + esc(x.sign) + ' ' + esc(x.degree) + '°</td><td>' + esc(x.house) + '</td><td>' + esc(x.nakshatra.name) + ' ' + esc(x.nakshatra.pada) + '</td><td>' + esc(x.dignity || '') + (x.retrograde ? ' R' : '') + '</td><td>' + esc(x.navamsa_sign) + '</td></tr>'; }).join('');
+    return '<section class="page"><h2>Chart facts used (for checking)</h2><p>Ascendant ' + esc(f.ascendant.sign) + ' ' + esc(f.ascendant.degree) + '° · ' + esc(f.birth.time_known ? 'birth time ' + f.birth.tob : 'NO birth time (noon chart)') + ' · ' + esc(f.birth.time_zone) + '</p>' +
+      '<table><tr><th>Planet</th><th>Sign</th><th>House</th><th>Nakshatra</th><th>Dignity</th><th>D9</th></tr>' + rows + '</table>' +
+      '<div class="lbl">Notable features</div>' + list((f.notable_features || []).map(function (n) { return n.detail; })) +
+      '<p>Sensitivity: Ascendant ' + (f.sensitivity && f.sensitivity.ascendant_stable ? 'stable' : '<b class="p">NOT stable</b>') + ' at ±30 min.</p></section>';
+  }
+  /* A new tab does not share the Order Desk sign-in, so ask for the key here too. */
+  function signIn(msg) {
+    $('out').innerHTML = '<form id="login" class="page" style="max-width:420px;margin:40px auto;font:15px system-ui,sans-serif"><h2>Sign in</h2><p>Enter the Order Desk admin key to view this draft.</p>' +
+      '<input id="k" type="password" autocomplete="current-password" style="width:100%;padding:10px;font:inherit;border:1px solid #ccc;border-radius:8px;margin:8px 0" required>' +
+      (msg ? '<p class="err">' + esc(msg) + '</p>' : '') + '<button style="padding:9px 16px;border:0;border-radius:8px;background:#30234F;color:#fff;font:inherit;cursor:pointer">View draft</button></form>';
+    $('login').addEventListener('submit', function (ev) {
+      ev.preventDefault(); key = $('k').value.trim();
+      try { sessionStorage.setItem(KEY_STORE, key); } catch (e) {}
+      $('out').innerHTML = '<p>Loading…</p>';
+      load().catch(function () { $('out').innerHTML = '<p class="err">Could not load the draft.</p>'; });
+    });
+    $('k').focus();
+  }
+  async function load() {
+    if (!key) { signIn(''); return; }
+    var r = await fetch('/api/orders?draft=' + encodeURIComponent(id), { headers: { 'x-admin-key': key } });
+    var j = {}; try { j = await r.json(); } catch (e) {}
+    if (r.status === 401) { key = ''; try { sessionStorage.removeItem(KEY_STORE); } catch (e) {} signIn('Wrong admin key.'); return; }
+    if (!r.ok || !j.ok) { $('out').innerHTML = '<p class="err">' + esc(j.error || 'Could not load the draft (' + r.status + ').') + '</p>'; return; }
+    $('head').textContent = (j.order.report_title || 'Report') + ' — ' + (j.order.name || '') + ' · Ref ' + j.order.id.slice(0, 8).toUpperCase();
+    $('state').textContent = 'Order: ' + j.order.status + ' · Automation: ' + j.job.status + ' (' + j.job.step + ')';
+    if (j.pdf) { $('openPdf').hidden = false; $('openPdf').textContent = 'Open PDF (' + j.pdf.pages + ' pages)'; }
+    var has = j.parts && (j.parts.summaries || j.parts.chapters_a);
+    $('out').innerHTML = (j.job.last_error ? '<p class="err">Last error: ' + esc(j.job.last_error) + '</p>' : '') + qaBox(j.qa, j.qa_log) +
+      (has ? summaries(j.parts.summaries) + chapters(j.parts) : '<p>No written text yet.</p>') + factsBox(j.facts);
+  }
+  $('print').addEventListener('click', function () { window.print(); });
+  $('openPdf').addEventListener('click', async function () {
+    var w = window.open('', '_blank');
+    var r = await fetch('/api/orders?pdf=' + encodeURIComponent(id), { headers: { 'x-admin-key': key } });
+    var j = {}; try { j = await r.json(); } catch (e) {}
+    if (j.ok && w) w.location = j.url; else { if (w) w.close(); alert(j.error || 'Could not open the PDF.'); }
+  });
+  load().catch(function () { $('out').innerHTML = '<p class="err">Could not load the draft.</p>'; });
+})();
+</script>
+</body>
+</html>

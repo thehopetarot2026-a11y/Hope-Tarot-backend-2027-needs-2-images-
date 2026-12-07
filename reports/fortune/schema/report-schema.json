@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema-note",
+  "product": "fortune-report",
+  "version": "1.0",
+  "updated": "2026-08-27",
+  "format": { "primary": "A4-portrait-pdf", "mobileEdition": "1080x1920 or responsive web", "marginsMm": [18, 22], "grid": "12-col or 4-col editorial", "lineLengthChars": [50, 75], "oneIdeaPerPage": true },
+  "targetLength": { "pages": [28, 32], "authoringPages": 30, "coreWords": [4500, 6500], "quickReadMinutes": [5, 7], "fullMinutes": [20, 30] },
+  "layers": {
+    "quickRead": { "label": "The answer layer", "pages": [3, 7] },
+    "fullGuidance": { "label": "The explanation layer", "pages": [8, 30] }
+  },
+  "insightPattern": ["signal", "personalSynthesis", "realLifeImpact", "observableBehaviour", "recommendedAction", "confidence"],
+  "productPromise": "In 30 minutes, understand your strongest personal patterns, the decisions that deserve attention now, your most useful timing windows and a practical 90-day action plan.",
+  "readerMustAnswer": [
+    "What are my three strongest traits and two recurring blind spots?",
+    "What is the central tension in my number combination?",
+    "Which career, money and relationship behaviours suit me?",
+    "What should I prioritize during the next 12 months?",
+    "Which months are better for starting, consolidating, reviewing or resting?",
+    "Which three to five remedies or habits are most relevant, and why?",
+    "What is the first action I should take this week?"
+  ],
+  "contentMix": {
+    "foundational": { "pct": 25, "of": "calculations, short definitions, methodology" },
+    "synthesized": { "pct": 45, "of": "combination-specific conclusions and contradictions" },
+    "contextual": { "pct": 20, "of": "guidance tied to the customer's goals and life stage" },
+    "action": { "pct": 10, "of": "timing, experiments, remedies, tracking" },
+    "minMultiInputInsightPct": 65
+  },
+  "wordBudgets": {
+    "snapshotCard": [18, 25], "observation": [35, 50], "coreInterpretation": [120, 180],
+    "lifeDomainSection": [180, 260], "monthlyGuidance": [45, 65], "remedy": [50, 75],
+    "paragraphMax": 70, "fullCoreReport": [4500, 6500]
+  },
+  "actionCategories": {
+    "Start": "initiate or pitch", "Build": "continue and systemize",
+    "Connect": "relationships, visibility and negotiation", "Review": "edit, research, reconsider",
+    "Restore": "reduce load and recover"
+  },
+  "pages": [
+    { "n": 1, "layer": "front", "section": "Cover", "include": "Customer name, report date, short promise, report version", "visual": "Elegant number constellation using the customer's core numbers", "maxWords": 25 },
+    { "n": 2, "layer": "front", "section": "How to use + responsible-use note", "include": "5-minute/20-minute reading paths; belief-based disclaimer; data used", "visual": "Two-path reading map", "maxWords": 120 },
+    { "n": 3, "layer": "quickRead", "section": "Your fortune at a glance", "include": "Core numbers, one-line meanings, current personal year, top priority", "visual": "Six-card dashboard", "maxWords": 120 },
+    { "n": 4, "layer": "quickRead", "section": "Your defining pattern", "include": "One integrated paragraph explaining the dominant pattern", "visual": "Core-number relationship diagram", "maxWords": 180 },
+    { "n": 5, "layer": "quickRead", "section": "Opportunities and watch-outs", "include": "Top 3 opportunities, top 3 risks, real-world observations", "visual": "Balanced two-column cards", "maxWords": 180 },
+    { "n": 6, "layer": "quickRead", "section": "Your next 12 months", "include": "Best 3 months, caution 2 months, annual theme", "visual": "12-month heatmap/timeline", "maxWords": 150 },
+    { "n": 7, "layer": "quickRead", "section": "Your 90-day action plan", "include": "Five prioritized actions with timing and success measures", "visual": "Priority/action tracker", "maxWords": 180 },
+    { "n": 8, "layer": "fullGuidance", "section": "How your profile was calculated", "include": "Transparent formulas and data source", "visual": "Calculation flow diagram", "maxWords": 160 },
+    { "n": 9, "layer": "fullGuidance", "section": "Mulank: how you act", "include": "Strengths, stress response, decision style, one example", "visual": "Behaviour spectrum", "maxWords": 220 },
+    { "n": 10, "layer": "fullGuidance", "section": "Bhagyank: where life pulls you", "include": "Long-term direction, opportunity pattern and lesson", "visual": "Path/trajectory visual", "maxWords": 220 },
+    { "n": 11, "layer": "fullGuidance", "section": "Core-number synthesis", "include": "Agreements, tensions and resolution between Mulank and Bhagyank", "visual": "Reinforce-conflict-resolve map", "maxWords": 260 },
+    { "n": 12, "layer": "fullGuidance", "section": "Name energy", "include": "Name Number, Soul Urge and Personality; inner vs outer self", "visual": "Three-layer identity diagram", "maxWords": 240 },
+    { "n": 13, "layer": "fullGuidance", "section": "Name-birth alignment", "include": "Compatibility of name and birth numbers; whether a change is worth considering", "visual": "Alignment gauge with written caveat", "maxWords": 200 },
+    { "n": 14, "layer": "fullGuidance", "section": "Fortune/Lo Shu Grid", "include": "The personalized 3x3 grid with present, repeated and missing numbers", "visual": "Annotated Lo Shu grid", "maxWords": 220 },
+    { "n": 15, "layer": "fullGuidance", "section": "Grid observations", "include": "Three patterns that matter; avoid explaining every digit equally", "visual": "Observation cards linked to cells", "maxWords": 240 },
+    { "n": 16, "layer": "fullGuidance", "section": "Career and work style", "include": "Best environments, role types, decision filters, likely friction", "visual": "Career-fit matrix", "maxWords": 260 },
+    { "n": 17, "layer": "fullGuidance", "section": "Money pattern", "include": "Earning style, spending risk, planning strength and one money habit", "visual": "Money flow + risk flags", "maxWords": 220 },
+    { "n": 18, "layer": "fullGuidance", "section": "Relationships", "include": "Needs, communication pattern, compatibility principle and repair action", "visual": "Needs-trigger-repair diagram", "maxWords": 240 },
+    { "n": 19, "layer": "fullGuidance", "section": "Well-being", "include": "Stress tendencies and supportive routines; no diagnosis", "visual": "Energy/stress rhythm", "maxWords": 200 },
+    { "n": 20, "layer": "fullGuidance", "section": "Home, direction and environment", "include": "Kua directions translated into desk, sleep and focus suggestions", "visual": "Personalized compass", "maxWords": 180 },
+    { "n": 21, "layer": "fullGuidance", "section": "Annual theme", "include": "Personal Year meaning in the reader's current context", "visual": "Year theme card + do/don't", "maxWords": 220 },
+    { "n": 22, "layer": "fullGuidance", "section": "Quarter 1", "include": "Monthly theme, opportunity, caution and one action per month", "visual": "Three-month cards", "maxWords": 210 },
+    { "n": 23, "layer": "fullGuidance", "section": "Quarter 2", "include": "Same pattern", "visual": "Three-month cards", "maxWords": 210 },
+    { "n": 24, "layer": "fullGuidance", "section": "Quarter 3", "include": "Same pattern", "visual": "Three-month cards", "maxWords": 210 },
+    { "n": 25, "layer": "fullGuidance", "section": "Quarter 4", "include": "Same pattern", "visual": "Three-month cards", "maxWords": 210 },
+    { "n": 26, "layer": "fullGuidance", "section": "Decision calendar", "include": "Launch, negotiate, review, connect, rest and avoid-overreach windows", "visual": "Color-coded calendar/heatmap", "maxWords": 160 },
+    { "n": 27, "layer": "fullGuidance", "section": "Remedies that matter most", "include": "Only 3-5 prioritized remedies; purpose, method, frequency, cost and caution", "visual": "Impact-effort matrix", "maxWords": 260 },
+    { "n": 28, "layer": "fullGuidance", "section": "Your life phases", "include": "Current challenge cycle emphasized; other cycles summarized", "visual": "Age-based timeline", "maxWords": 220 },
+    { "n": 29, "layer": "fullGuidance", "section": "Final personal guidance", "include": "Five observations, five actions and one sentence to remember", "visual": "One-page checklist", "maxWords": 220 },
+    { "n": 30, "layer": "back", "section": "Method, glossary, notes and support", "include": "Calculation conventions, uncertainty, glossary, feedback QR/contact", "visual": "Compact reference layout", "maxWords": 300 }
+  ],
+  "appendix": {
+    "keepCoreUnderPages": 32,
+    "moveToAppendixOrKb": [
+      "full meanings of numbers 1-9",
+      "all compatibility combinations",
+      "detailed Lo Shu digit definitions",
+      "complete mantra pronunciation and cultural background",
+      "calculation formulas and worked examples",
+      "extended remedy catalogue",
+      "extra career lists"
+    ]
+  }
+}

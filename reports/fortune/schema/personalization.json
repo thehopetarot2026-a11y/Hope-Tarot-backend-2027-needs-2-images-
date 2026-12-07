@@ -1,0 +1,49 @@
+{
+  "product": "fortune-report",
+  "version": "1.0",
+  "updated": "2026-08-27",
+  "inputs": {
+    "required": [
+      { "id": "currentName", "label": "Full current name", "type": "text" },
+      { "id": "birthName", "label": "Birth name, if different", "type": "text", "allowSame": true },
+      { "id": "dob", "label": "Date of birth", "type": "date", "format": "YYYY-MM-DD", "note": "capture unambiguously; DD/MM vs MM/DD confusion is a QA failure" },
+      { "id": "address", "label": "Pronouns or preferred form of address", "type": "text" },
+      { "id": "language", "label": "Report language", "type": "enum", "default": "en" }
+    ],
+    "stronglyRecommended": [
+      { "id": "age", "label": "Current age", "type": "number", "derivedFrom": "dob" },
+      { "id": "occupation", "label": "Occupation/industry or student status", "type": "text" },
+      { "id": "relationshipStatus", "label": "Relationship status", "type": "text" },
+      { "id": "location", "label": "Country/city", "type": "text" },
+      { "id": "priorities", "label": "Top two current priorities", "type": "multiselect", "max": 2, "options": ["career", "money", "relationship", "family", "wellbeing", "education", "relocation", "spiritual growth"] },
+      { "id": "currentDecision", "label": "One decision you are currently facing", "type": "text" },
+      { "id": "depth", "label": "Preferred depth", "type": "enum", "options": ["Quick", "Balanced", "Detailed"], "default": "Balanced" },
+      { "id": "gender", "label": "Gender (needed for Kua/direction page)", "type": "enum", "options": ["female", "male", "prefer-not-to-say"], "note": "if not given, the Kua/compass page is omitted, not guessed" }
+    ],
+    "optionalAstrologyHybrid": [
+      { "id": "birthTime", "label": "Exact birth time", "type": "time" },
+      { "id": "birthPlace", "label": "Birthplace", "type": "text" }
+    ]
+  },
+  "personalizationLayers": [
+    { "n": 1, "name": "Calculation", "purpose": "Produces factual report inputs", "example": "Mulank 4, Bhagyank 7, Name 9, Kua 8" },
+    { "n": 2, "name": "Base interpretation", "purpose": "Standard meaning of each number", "example": "4 = structure/unconventional thinking; 7 = reflection/specialization" },
+    { "n": 3, "name": "Combination logic", "purpose": "Identifies reinforcement and conflict", "example": "Both favour independent thinking; 4 seeks control while 7 seeks space" },
+    { "n": 4, "name": "Context filter", "purpose": "Applies the combination to the customer's actual goal", "example": "For a job change, choose specialist ownership over a highly political generalist role" },
+    { "n": 5, "name": "Timing", "purpose": "Prioritizes by current year/month", "example": "Research now, negotiate during the stronger action window" },
+    { "n": 6, "name": "Observation", "purpose": "Describes a verifiable behaviour", "example": "You build detailed plans but delay decisions when information feels incomplete" },
+    { "n": 7, "name": "Action", "purpose": "Converts insight into a practical step", "example": "Set a decision deadline and define three non-negotiable job criteria" }
+  ],
+  "acceptanceTest": {
+    "primary": "Remove the customer's name and ask: could this exact report plausibly be sent to another customer with a different DOB and different goals? If yes, it has FAILED personalization.",
+    "checks": [
+      "Every life-domain section cites at least two relevant signals.",
+      "Every major conclusion contains one observable behaviour or scenario.",
+      "The top recommendations reflect the customer's chosen priorities.",
+      "Contradictory indicators are explained, not silently presented.",
+      "The forecast includes actual dates/months and an action category.",
+      "No unresolved placeholder, template variable or copied example remains.",
+      "At least 65% of customer-facing insight depends on more than one input."
+    ]
+  }
+}
